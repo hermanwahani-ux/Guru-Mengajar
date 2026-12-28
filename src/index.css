@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-lavender-canvas: #C9BFE3;
+  --color-lavender-sidebar: #A99BCC;
+  --color-lavender-stage: #9E8FC3;
+  --color-lavender-soft: #EDE7F7;
+  --color-lavender-btn: #E6DEF5;
+  --color-violet-primary: #482B91;
+  --color-violet-hover: #3B227A;
+  --color-ink-primary: #211245;
+  --color-ink-secondary: #493B6B;
+  --color-ink-muted: #665888;
+
+  --color-stage-1: #7B96C8;
+  --color-stage-2: #C78BA5;
+  --color-stage-3: #6DB39A;
+  --color-stage-4: #DDB45A;
+  --color-stage-5: #8668B8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #C9BFE3;
+    color: #211245;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #482B91;
+  }
+}
+
+/* Tactile soft clay elevation matching Teman Guru aesthetic */
+.tg-surface {
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px -6px rgba(45, 25, 96, 0.14), 0 1px 2px rgba(45, 25, 96, 0.06);
+}
+
+.tg-stage {
+  background: linear-gradient(155deg, #A494CA 0%, #9887C1 100%);
+  box-shadow: inset 0 2px 6px rgba(45, 25, 96, 0.14), 0 12px 28px -10px rgba(45, 25, 96, 0.18);
+}
+
+.tg-nav-btn {
+  background: linear-gradient(180deg, #F6F3FC 0%, #E7DFF5 100%);
+  box-shadow: 0 4px 10px -2px rgba(45, 25, 96, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -2px 0 rgba(114, 92, 168, 0.18);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1), background 150ms ease;
+}
+
+.tg-nav-btn:hover {
+  background: linear-gradient(180deg, #FFFFFF 0%, #EFEAF9 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -2px rgba(45, 25, 96, 0.22), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.tg-nav-btn:active {
+  transform: translateY(0px);
+}
+
+.tg-nav-btn-active {
+  background: linear-gradient(180deg, #5636A8 0%, #3F2483 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -2px rgba(56, 30, 122, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -2px 0 rgba(28, 13, 66, 0.45);
+}
+
+.tg-btn-primary {
+  background: linear-gradient(180deg, #5535A6 0%, #43278B 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -2px rgba(56, 30, 122, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease, filter 150ms ease;
+}
+
+.tg-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -2px rgba(56, 30, 122, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.tg-btn-primary:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.tg-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tg-btn-soft {
+  background: linear-gradient(180deg, #F3EFFA 0%, #E2D9F2 100%);
+  color: #211245;
+  box-shadow: 0 3px 8px -2px rgba(45, 25, 96, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(105, 82, 160, 0.18);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background 150ms ease;
+}
+
+.tg-btn-soft:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #ECE5F7 100%);
+  transform: translateY(-1px);
+}
+
+.tg-btn-soft:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.tg-step-card {
+  background: #FFFFFF;
+  box-shadow: 0 4px 12px -2px rgba(45, 25, 96, 0.16), inset 0 -2px 0 rgba(190, 178, 218, 0.35);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+
+.tg-step-card:hover {
+  transform: translateX(4px);
+  box-shadow: 0 8px 18px -4px rgba(45, 25, 96, 0.22);
+}
+
+/* Custom subtle lavender scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.16);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(72, 43, 145, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(72, 43, 145, 0.44);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body, html {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .print-break {
+    page-break-before: always;
+  }
+}

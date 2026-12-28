@@ -1,0 +1,6 @@
+{
+  "name": "Teman Guru — Kurikulum Merdeka",
+  "description": "Aplikasi kerja lengkap untuk guru mata pelajaran terintegrasi Kurikulum Merdeka dengan generate otomatis Modul Ajar, Bahan Ajar, ATP, Prota, Promes, LKPD, Soal, Analisis Butir Soal, Remedial, dan Rapor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
